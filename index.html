@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoyagePH - Philippine Travel Matchmaker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="home-active">
+  <header class="navbar">
+    <div class="logo" id="logoHome">Voyage<span>PH</span></div>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button type="button" id="navHomeBtn" class="nav-btn">Home</button>
+      <button type="button" id="navPlanBtn" class="nav-btn2">Plan Trip</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Home Page -->
+    <section id="home" class="home-hero">
+      <img
+        src="pictures/shutterstock_2248395735.webp"
+        alt="Traveler overlooking Philippine hills and ocean"
+        class="home-bg-img"
+      />
+      <div class="home-overlay">
+        <h1>Discover Your Next Philippine Trip</h1>
+        <p>Verify your traveller profile, answer 4 quick questions, and match with top Philippine destinations.</p>
+        <div class="home-actions">
+          <button type="button" id="heroPlanBtn" class="btn btn-primary">Plan Trip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: ID Verification -->
+    <section id="step1" class="card hidden">
+      <h2>Step 1: Traveller Verification</h2>
+      <p class="subtitle">Enter your details and upload a valid picture ID to continue.</p>
+
+      <p id="verify-error" class="error-msg hidden"></p>
+
+      <form id="verify-form">
+        <div class="form-group">
+          <label for="traveler-name">Full Name</label>
+          <input type="text" id="traveler-name" placeholder="e.g. Sunde Valencia" required />
+        </div>
+
+        <div class="form-group">
+          <label for="traveler-from">Traveling From (Origin)</label>
+          <input type="text" id="traveler-from" placeholder="e.g. Newtankaw,New Zealand" required />
+        </div>
+
+        <div class="form-group">
+          <label for="traveler-id-file">Upload Picture ID (JPG, PNG, WEBP)</label>
+          <input type="file" id="traveler-id-file" accept="image/*" required />
+        </div>
+
+        <div id="id-preview-box" class="id-preview-box hidden">
+          <p id="id-file-name"></p>
+          <img id="id-preview-img" src="" alt="Uploaded ID Preview" />
+        </div>
+
+        <div class="button-group">
+          <button type="button" id="backHomeBtn" class="btn btn-secondary">Back to Home</button>
+          <button type="submit" class="btn btn-primary">Verify &amp; Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 2: 4-Question Quiz -->
+    <section id="step2" class="card hidden">
+      <h2>Step 2: Travel Preference Quiz</h2>
+      <p class="subtitle">Answer all 4 questions to get your top 6 matched destinations.</p>
+
+      <p id="quiz-error" class="error-msg hidden"></p>
+
+      <form id="quiz-form">
+        <div class="form-group">
+          <label for="q1">1. Which destination type excites you most?</label>
+          <select id="q1" name="q1" required>
+            <option value="">-- Select an option --</option>
+            <option value="1">Tropical Beaches &amp; Islands</option>
+            <option value="2">Mountains &amp; Highlands</option>
+            <option value="3">Heritage Towns &amp; Culture</option>
+            <option value="4">Nature, Waterfalls &amp; Adventure</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="q2">2. Who are you traveling with?</label>
+          <select id="q2" name="q2" required>
+            <option value="">-- Select an option --</option>
+            <option value="solo">Solo Traveler</option>
+            <option value="couple">Couple / Partner</option>
+            <option value="family">Family / Relatives</option>
+            <option value="friends">Friends / Group</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="q3">3. What is your estimated budget level?</label>
+          <select id="q3" name="q3" required>
+            <option value="">-- Select an option --</option>
+            <option value="budget">Budget-Friendly</option>
+            <option value="moderate">Moderate / Standard</option>
+            <option value="luxury">Luxury / Premium</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="q4">4. What trip pace do you prefer?</label>
+          <select id="q4" name="q4" required>
+            <option value="">-- Select an option --</option>
+            <option value="relaxed">Relaxed &amp; Leisurely</option>
+            <option value="balanced">Balanced Sightseeing</option>
+            <option value="fast">Action-Packed &amp; Fast</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <button type="button" id="backStep1Btn" class="btn btn-secondary">Back</button>
+          <button type="submit" class="btn btn-primary">Find My Destinations</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: Results -->
+    <section id="results" class="hidden">
+      <div class="results-header card">
+        <h2 id="results-title">Top Recommended Destinations</h2>
+        <p id="results-subtitle" class="subtitle"></p>
+      </div>
+
+      <div id="destinations-grid" class="destinations-grid"></div>
+
+      <div class="center-action">
+        <button type="button" id="restartBtn" class="btn btn-primary">Start New Search</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Destination Zoom Modal (placed right above script.js inside <body>) -->
+  <div id="spot-modal" class="spot-modal hidden">
+    <div class="spot-modal-box">
+      <button type="button" class="close-modal">&times;</button>
+      <img id="modal-img" src="" alt="" />
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+      <p><strong>Agency:</strong> <span id="modal-agency"></span></p>
+      <p id="modal-price"></p>
+      <button type="button" class="select-spot">Select Spot</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
