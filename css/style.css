@@ -418,3 +418,47 @@ select:focus {
 .select-spot:hover {
   background: var(--ocean-teal-dark);
 }
+
+
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .home-hero,
+  .card,
+  .container,
+  main,
+  section {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+
+  h1, .hero-title {
+    font-size: 1.8rem;
+    line-height: 1.25;
+  }
+
+  #heroPlanBtn {
+    width: 100%;
+    max-width: 320px;
+    padding: 16px 24px;
+    font-size: 1.15rem;
+  }
+
+  #destinations-grid,
+  .destinations-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
