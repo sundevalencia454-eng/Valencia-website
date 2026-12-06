@@ -1,5 +1,6 @@
-// VoyagePH script written using classic JS style (var, functions, if/else, switch, for loops, DOM)
 
+
+// ================= Elements & Variables =================
 var homeSec;
 var step1Sec;
 var step2Sec;
@@ -28,6 +29,7 @@ var previewUrl = "";
 var shownSpots = [];
 var activeIndex = null;
 
+// ================= DESTINATION DATABASE BY CATEGORY =================
 var destinations = {
   beaches: [
     {
@@ -207,6 +209,9 @@ var destinations = {
   ]
 };
 
+// ================= PAGE NAVIGATION & ERROR HELPERS =================
+
+// Switches visible page section ("home", "step1", "step2", or "results")
 function showSection(sectionName) {
   homeSec.className = "home-hero hidden";
   step1Sec.className = "card hidden";
@@ -230,6 +235,7 @@ function showSection(sectionName) {
   window.scrollTo(0, 0);
 }
 
+// Shows or clears a form validation error message
 function showError(element, message) {
   if (message === "") {
     element.innerHTML = "";
@@ -240,6 +246,9 @@ function showError(element, message) {
   }
 }
 
+// ================= STEP 1: ID UPLOAD & VERIFICATION =================
+
+// Releases object URL and hides the ID preview box
 function clearPreview() {
   if (previewUrl !== "") {
     URL.revokeObjectURL(previewUrl);
@@ -250,6 +259,7 @@ function clearPreview() {
   idFileName.innerHTML = "";
 }
 
+// Validates selected ID file and renders an image preview
 function onIdChange() {
   var file = idFileInput.files[0];
   if (!file) {
@@ -274,6 +284,7 @@ function onIdChange() {
   idPreviewBox.className = "id-preview-box";
 }
 
+// Validates Step 1 inputs, saves traveler info, and advances to Step 2
 function onVerifySubmit(e) {
   e.preventDefault();
   var fullName = document.getElementById("traveler-name").value.trim();
@@ -297,6 +308,9 @@ function onVerifySubmit(e) {
   showSection("step2");
 }
 
+// ================= STEP 2 & 3: QUIZ MATCHING & RESULTS =================
+
+// Maps Question 1 value to destination key and display label
 function getCategoryInfo(q1Value) {
   switch (q1Value) {
     case "1":
@@ -312,6 +326,7 @@ function getCategoryInfo(q1Value) {
   }
 }
 
+// Validates quiz answers and builds the top 6 destination cards
 function onQuizSubmit(e) {
   e.preventDefault();
   var q1 = document.getElementById("q1").value;
@@ -355,6 +370,9 @@ function onQuizSubmit(e) {
   showSection("results");
 }
 
+// ================= DESTINATION MODAL & SELECTION =================
+
+// Opens modal with full details for the clicked destination card
 function onGridClick(e) {
   var card = e.target.closest(".destination-card");
   if (!card) {
@@ -382,6 +400,7 @@ function onGridClick(e) {
   spotModal.className = "spot-modal";
 }
 
+// Marks the currently opened destination as selected and closes modal
 function onSelectSpot() {
   if (activeIndex === null) {
     return;
@@ -399,10 +418,14 @@ function onSelectSpot() {
   spotModal.className = "spot-modal hidden";
 }
 
+// Closes the destination modal without changing selection
 function closeSpotModal() {
   spotModal.className = "spot-modal hidden";
 }
 
+// ================= RESET & INITIALIZATION =================
+
+// Resets forms, state, and errors back to the Home screen
 function onRestart() {
   verifyForm.reset();
   quizForm.reset();
@@ -416,6 +439,7 @@ function onRestart() {
   showSection("home");
 }
 
+// Grabs DOM elements and binds navigation, form, and modal event handlers
 function initPage() {
   homeSec = document.getElementById("home");
   step1Sec = document.getElementById("step1");

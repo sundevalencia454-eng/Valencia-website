@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Document metadata & stylesheet link -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VoyagePH - Philippine Travel Matchmaker</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="home-active">
+  <!-- Top Navigation Bar -->
   <header class="navbar">
     <div class="logo" id="logoHome">Voyage<span>PH</span></div>
     <nav class="nav-links" aria-label="Primary Navigation">
@@ -16,7 +18,7 @@
   </header>
 
   <main class="container">
-    <!-- Home Page -->
+    <!-- ================= HOME PAGE ================= -->
     <section id="home" class="home-hero">
       <img
         src="pictures/shutterstock_2248395735.webp"
@@ -32,11 +34,12 @@
       </div>
     </section>
 
-    <!-- Step 1: ID Verification -->
+    <!-- ================= STEP 1: ID VERIFICATION ================= -->
     <section id="step1" class="card hidden">
       <h2>Step 1: Traveller Verification</h2>
       <p class="subtitle">Enter your details and upload a valid picture ID to continue.</p>
 
+      <!-- Error message container for Step 1 validation -->
       <p id="verify-error" class="error-msg hidden"></p>
 
       <form id="verify-form">
@@ -55,6 +58,7 @@
           <input type="file" id="traveler-id-file" accept="image/*" required />
         </div>
 
+        <!-- Live preview box for uploaded ID image -->
         <div id="id-preview-box" class="id-preview-box hidden">
           <p id="id-file-name"></p>
           <img id="id-preview-img" src="" alt="Uploaded ID Preview" />
@@ -67,11 +71,12 @@
       </form>
     </section>
 
-    <!-- Step 2: 4-Question Quiz -->
+    <!-- ================= STEP 2: 4-QUESTION QUIZ ================= -->
     <section id="step2" class="card hidden">
       <h2>Step 2: Travel Preference Quiz</h2>
       <p class="subtitle">Answer all 4 questions to get your top 6 matched destinations.</p>
 
+      <!-- Error message container for Quiz validation -->
       <p id="quiz-error" class="error-msg hidden"></p>
 
       <form id="quiz-form">
@@ -124,13 +129,14 @@
       </form>
     </section>
 
-    <!-- Step 3: Results -->
+    <!-- ================= STEP 3: RESULTS ================= -->
     <section id="results" class="hidden">
       <div class="results-header card">
         <h2 id="results-title">Top Recommended Destinations</h2>
         <p id="results-subtitle" class="subtitle"></p>
       </div>
 
+      <!-- Dynamic destination cards render here -->
       <div id="destinations-grid" class="destinations-grid"></div>
 
       <div class="center-action">
@@ -139,7 +145,7 @@
     </section>
   </main>
 
-  <!-- Destination Zoom Modal (placed right above script.js inside <body>) -->
+  <!-- ================= DESTINATION ZOOM MODAL ================= -->
   <div id="spot-modal" class="spot-modal hidden">
     <div class="spot-modal-box">
       <button type="button" class="close-modal">&times;</button>
@@ -152,6 +158,7 @@
     </div>
   </div>
 
+  <!-- Main Application Script -->
   <script src="script.js"></script>
 </body>
 </html>
